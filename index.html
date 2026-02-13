@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vue: Can You Drive</title>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <style type="text/css">
+        .success {
+            color: green
+        }
+        .failed {
+            color: red
+        }
+    </style>
+</head>
+<body>
+    
+    <div id="app">
+        <p>{{ message }}</p>
+        <input type="text" v-model="age">
+        <p>Can Drive? <span :class="{ success: canDrive === 'Yes', failed: canDrive === 'No' }">{{ canDrive }}</span></p>
+    </div>
+
+    <script>
+        const { createApp, ref, computed } = Vue;
+        const App = {
+            setup() {
+                let message = ref("Hello")
+                let age = ref(null);
+                let canDrive = computed(() => {
+                    return age.value >= 18 ? 'Yes': 'No';
+                })
+                setTimeout(() => {
+                    message.value = 'Bye!';
+                    console.log('Changed!');
+                }, 5000)
+                return { message, canDrive, age }
+            }
+        }
+        createApp(App).mount('#app');
+    </script>
+
+</body>
+</html>

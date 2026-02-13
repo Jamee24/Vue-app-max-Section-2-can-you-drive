@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz App</title>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+</head>
+<body>
+    <div id="app">
+        <p>{{ isFinished ? 'Your score: ' + score: 'Next Question' }}</p>
+        <p>{{ questions[current] }}</p>
+        <span v-if="!isFinished">
+            <input type="text" v-model="answer">
+            <button @click="check()">Submit</button>
+        </span>
+        <button @click="reset()">Reset</button>
+    </div>
+    <script>
+        const { createApp, ref, computed } = Vue;
+        const App = {
+            setup() {
+                const questions = [
+                    'How much 2 + 2',
+                    'Evaluate 3 * 5 + 1',
+                    'What is the value of iota?'
+                ];
+                answers = [ '4', '16', '-1' ]
+                current = ref(0);
+                score = ref(0);
+                answer = ref(null);
+                isFinished = computed(() => questions.length === current.value)
+                return { questions, answer, current, score, isFinished }
+            },
+            methods: {
+                check() {
+                    event.preventDefault();
+                    if(answer.value) {
+                        if(answer.value === answers[current.value]) {
+                            score.value++;
+                        }
+                        current.value++;
+                        answer.value = null;
+                    } else {
+                        alert('Please enter a valid answer')
+                    }
+                },
+                reset() {
+                    score.value = 0;
+                    answer.value = null;
+                    current.value = 0;
+                }
+            }
+        }
+        createApp(App).mount('#app');
+    </script>
+</body>
+</html>
